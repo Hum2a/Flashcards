@@ -1,81 +1,27 @@
-# 🔒 Security Policy
+# Security policy
 
-## Supported Versions
+## Supported versions
 
-We provide security updates for the following versions of Flashcards:
+| Version | Supported |
+| --- | --- |
+| 0.1.x (current `master`) | Yes |
 
-| Version | Supported          |
-| ------- | ------------------ |
-| 1.x.x   | :white_check_mark: |
-| < 1.0   | :x:                |
+This app is not published to npm. Security fixes land on `master`.
 
-## Reporting a Vulnerability
+## Reporting a vulnerability
 
-We take the security of our software seriously. If you believe you've found a security vulnerability, please follow these steps:
+Please report vulnerabilities privately through GitHub:
 
-1. **Do not** disclose the vulnerability publicly until it has been addressed by our team
-2. Submit your findings to our security team at [security@flashcards.com](mailto:security@flashcards.com)
-3. Include as much information as possible about the vulnerability
-4. Allow us at least 90 days to address the vulnerability before disclosing it publicly
+[https://github.com/Hum2a/Flashcards/security/advisories/new](https://github.com/Hum2a/Flashcards/security/advisories/new)
 
-### What to include in your report
+Include what you found, how to reproduce it, and the impact you expect. Do not open a public issue for a security report, and do not include live API keys, passwords, or tokens.
 
-- Type of vulnerability
-- Steps to reproduce
-- Potential impact
-- Suggested fixes (if any)
-- Your contact information
+You should hear back within 7 days. Please give the maintainer a reasonable window to ship a fix before disclosing the details publicly.
 
-## Security Measures
+## What this app relies on
 
-We implement the following security measures in our application:
+Authentication is Firebase Authentication. Deck documents and the user profile are in Cloud Firestore. Cover images are in Cloud Storage. Access is limited by `backend/firestore.rules` and `storage.rules`: a signed-in user may write only their own deck documents and their own `deck-images/{uid}/` objects.
 
-- Regular security audits
-- Automated vulnerability scanning
-- Dependency updates
-- Secure coding practices
-- Input validation
-- Output encoding
-- CSRF protection
-- XSS prevention
-- SQL injection prevention
-- Rate limiting
-- Secure headers
-- Content Security Policy (CSP)
+Firebase web config values in `.env` (`REACT_APP_FIREBASE_*`) are client-side by design. They are not secret keys. Do not put Firebase Admin credentials, service account JSON, or OAuth client secrets in the repository or in `REACT_APP_` variables.
 
-## Responsible Disclosure
-
-We follow a responsible disclosure policy:
-
-1. We will acknowledge receipt of your vulnerability report
-2. We will provide a more detailed response within 7 days
-3. We will keep you informed about our progress
-4. We will publicly acknowledge your responsible disclosure (if you wish)
-
-## Security Updates
-
-We release security updates through:
-
-- GitHub releases
-- npm package updates
-- Security advisories
-- Release notes
-
-## Security Contact
-
-For security-related concerns, please contact:
-
-- Email: [security@flashcards.com](mailto:security@flashcards.com)
-- PGP Key: [Available upon request]
-
-## Security Acknowledgments
-
-We would like to thank the following individuals and organizations for their contributions to our security:
-
-- [List of security contributors]
-
-## Security Resources
-
-- [OWASP Top 10](https://owasp.org/www-project-top-ten/)
-- [Security Best Practices](https://cheatsheetseries.owasp.org/)
-- [CVE Database](https://cve.mitre.org/) 
+The static `public/.htaccess` file sets a few response headers when the build is served by Apache. It is not a substitute for Firebase rules.
