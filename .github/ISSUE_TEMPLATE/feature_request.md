@@ -1,20 +1,23 @@
 ---
 name: Feature request
-about: Suggest an idea for this project
-title: '[FEATURE] '
+about: Suggest an improvement to Flashcards
+title: "[Feature] "
 labels: enhancement
-assignees: ''
-
+assignees: []
 ---
 
-**Is your feature request related to a problem? Please describe.**
-A clear and concise description of what the problem is. Ex. I'm always frustrated when [...]
+## Problem
 
-**Describe the solution you'd like**
-A clear and concise description of what you want to happen.
+What is difficult or missing today?
 
-**Describe alternatives you've considered**
-A clear and concise description of any alternative solutions or features you've considered.
+## Proposal
 
-**Additional context**
-Add any other context or screenshots about the feature request here. 
+What should the app do instead?
+
+## Alternatives
+
+Other approaches you considered, if any.
+
+## Context
+
+Screenshots or related routes (`/`, `/create`, `/study/:deckId`, `/edit/:deckId`) help.
